@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="locka guides - learn how things work under the hood">
+    <title>locka guides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+    <div class="noise-overlay"></div>
+
+    <div id="page-landing" class="page active">
+        <div class="landing-container">
+            <div class="landing-badge">guides that actually make sense</div>
+            <h1 class="landing-title">locka guides</h1>
+            <p class="landing-subtitle">give me suggestions on what to add</p>
+            <button id="btn-open-guides" class="btn-primary" onclick="showPage('page-guides')">
+                <span>open guides</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+        <div class="landing-footer">
+            <span class="footer-dot"></span>
+            more guides coming soon
+        </div>
+    </div>
+
+    <div id="page-guides" class="page">
+        <div class="guides-header">
+            <button class="btn-back" onclick="showPage('page-landing')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 19-7-7 7-7" />
+                    <path d="M19 12H5" />
+                </svg>
+                back
+            </button>
+            <h2 class="guides-title">all guides</h2>
+        </div>
+        <div class="guides-grid">
+            <div class="guide-card" onclick="showPage('page-roblox-guide')">
+                <div class="guide-card-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <div class="guide-card-content">
+                    <h3>roblox module guide</h3>
+                    <p>everything you need to know about building a module base from scratch</p>
+                </div>
+                <div class="guide-card-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="guide-card locked">
+                <div class="guide-card-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </div>
+                <div class="guide-card-content">
+                    <h3>coming soon</h3>
+                    <p>more guides are on the way, stay tuned</p>
+                </div>
+                <div class="guide-card-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-roblox-guide" class="page">
+        <div class="guide-view-header">
+            <button class="btn-back" onclick="showPage('page-guides')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 19-7-7 7-7" />
+                    <path d="M19 12H5" />
+                </svg>
+                back
+            </button>
+            <h2 class="guide-view-title">roblox module guide</h2>
+        </div>
+
+        <div class="guide-layout">
+            <div class="tabs-sidebar">
+                <div class="tab active" data-tab="what-it-is" onclick="switchTab(this)">what it is</div>
+                <div class="tab" data-tab="entry-point" onclick="switchTab(this)">entry point</div>
+                <div class="tab" data-tab="offsets" onclick="switchTab(this)">offsets</div>
+                <div class="tab" data-tab="pointer-chains" onclick="switchTab(this)">pointer chains</div>
+                <div class="tab" data-tab="instance-layout" onclick="switchTab(this)">instance layout</div>
+                <div class="tab" data-tab="taskscheduler" onclick="switchTab(this)">taskscheduler</div>
+                <div class="tab" data-tab="getting-lua-state" onclick="switchTab(this)">getting a lua state</div>
+                <div class="tab" data-tab="identity" onclick="switchTab(this)">identity & capabilities</div>
+                <div class="tab" data-tab="vmvalue" onclick="switchTab(this)">vmvalue encryption</div>
+                <div class="tab" data-tab="execution" onclick="switchTab(this)">script execution</div>
+                <div class="tab" data-tab="d3d11" onclick="switchTab(this)">d3d11 hooking</div>
+                <div class="tab" data-tab="teleport" onclick="switchTab(this)">teleport handling</div>
+                <div class="tab" data-tab="custom-funcs" onclick="switchTab(this)">custom functions</div>
+                <div class="tab" data-tab="updates" onclick="switchTab(this)">what breaks on updates</div>
+                <div class="tab" data-tab="dependencies" onclick="switchTab(this)">dependencies</div>
+            </div>
+
+            <div class="tab-content-area">
+                <div class="tab-panel active" id="panel-what-it-is">
+                    <h3>what it is</h3>
+                    <p>a module base is just a c++ dll that you inject into roblox. once its inside the process it can
+                        read and write memory, draw your own ui on top of the game, run lua scripts, and keep working
+                        even when you teleport to a new place. disclaimer i will be using an internal ui for this its
+                        optional but i perfer it that way</p>
+                </div>
+
+                <div class="tab-panel" id="panel-entry-point">
+                    <h3>entry point</h3>
+                    <p>when your dll gets loaded, windows calls a special function called dllmain. the thing is you cant
+                        actually do any real work inside dllmain because windows holds something called the loader lock
+                        while its running, and if you try to do anything heavy itll deadlock and freeze everything. so
+                        what you do is just spawn a new thread from dllmain and do all your initialization on that
+                        thread instead. that thread is what actually sets up everything, the rendering hooks and the
+                        script executor.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-offsets">
+                    <h3>offsets</h3>
+                    <p>roblox is a compiled c++ program so all its objects like datamodel, scriptcontext, workspace etc
+                        are just blocks of bytes in memory. each member variable in those classes sits at a specific
+                        byte distance from the start of the object, thats what an offset is. like if placeid is at
+                        offset 0x198, and your datamodel is at address 0x7ff600000000, then placeid lives at
+                        0x7ff600000198. you find these offsets by reverse engineering roblox in ida pro or ghidra and
+                        looking at how robloxs own code accesses those fields.</p>
+                    <p>also roblox uses aslr which means it loads at a random base address every time you launch it. the
+                        offsets you find in ida are relative to base 0, so you have to add the actual runtime base
+                        address to get the real address. thats called rebasing.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-pointer-chains">
+                    <h3>pointer chains</h3>
+                    <p>you dont get direct access to most objects, you follow chains of pointers. like to get the
+                        datamodel you first read a global pointer to the visualengine, then from the visualengine you
+                        read a pointer to a fakedatamodel wrapper, then from that you read a pointer to the actual real
+                        datamodel. three reads to get one thing. if any pointer in the chain is null it means that
+                        object doesnt exist yet or got destroyed.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-instance-layout">
+                    <h3>instance layout</h3>
+                    <p>every single roblox instance shares the same base memory layout because they all inherit from the
+                        same instance class. they all have a parent pointer, a children container, and a classdescriptor
+                        that holds the class name. so when you need to find something like scriptcontext, you iterate
+                        through the datamodels children, read each childs class name through the classdescriptor, and
+                        check if it says "scriptcontext".</p>
+                </div>
+
+                <div class="tab-panel" id="panel-taskscheduler">
+                    <h3>taskscheduler</h3>
+                    <p>roblox runs everything through a taskscheduler which is a singleton that manages a list of jobs.
+                        jobs are internal tasks like heartbeat, render, physics, etc. the taskscheduler has a global
+                        pointer and inside it theres an array of all the jobs. each job has a name string at a fixed
+                        offset. you iterate through all the jobs and compare names to find specific ones.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-getting-lua-state">
+                    <h3>getting a lua state</h3>
+                    <p>to execute scripts you need a lua_state pointer which is the core object of the luau vm. the way
+                        you get one is you go from datamodel to scriptcontext (by iterating children), then you call
+                        robloxs own internal getglobalstate function by casting its address to a function pointer and
+                        calling it directly. you find this function by searching for the string "script start" in ida
+                        and tracing the references. it gives you back the main lua_state.</p>
+                    <p>you never use that main state directly though because roblox is actively using it and youll
+                        corrupt it if you mess with its stack. instead you create a new luau thread from it which shares
+                        the same globals but has its own stack. you store this as your executor state and use it for
+                        everything.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-identity">
+                    <h3>identity & capabilities</h3>
+                    <p>roblox has a permission system where every script context has an identity number that maps to a
+                        capabilities bitmask. identity 8 is basically full access. the capabilities are a 64 bit integer
+                        where each bit is a specific permission. the tricky part is identity is stored in two places, on
+                        the lua_state userdata struct and in thread local storage. you have to set both or some api
+                        calls will still block you even though others work.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-vmvalue">
+                    <h3>vmvalue encryption</h3>
+                    <p>roblox modifies the luau source to encrypt certain fields in the vms internal structs like proto,
+                        closure, tstring etc. the encryption uses the memory address of the field itself as part of the
+                        key, so the same value stored at different addresses looks completely different in memory. there
+                        are 5 modes, raw storage, two different subtraction based ones, xor based, and addition based.
+                        each field uses a specific mode and it changes every update. you figure out which mode each
+                        field uses by looking at the assembly instructions that read and write those fields. when you
+                        compile luau for your base you wrap those fields in template classes that handle the encryption
+                        and decryption automatically.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-execution">
+                    <h3>script execution</h3>
+                    <p>when you want to run a script, first you compile it from lua source to bytecode using the luau
+                        compiler. but roblox shuffles their opcodes so standard bytecode wont work. your compiler has a
+                        custom encoder that transforms each opcode using a multiplier and a lookup table that lives in
+                        robloxs memory. after compilation you load the bytecode into the vm which gives you a closure on
+                        the lua stack. then you recursively set maxcapabilities on the closures proto and all its child
+                        protos so nested functions also have full permissions. finally you schedule it with task.defer
+                        which queues it to run on robloxs task scheduler at the right time on the right thread, because
+                        you cant just call it directly since luau isnt thread safe. after everything you clean up both
+                        stacks to prevent leaks.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-d3d11">
+                    <h3>d3d11 hooking</h3>
+                    <p>roblox uses direct3d 11 for rendering. every frame it calls swapchain present to display the
+                        rendered image on screen. com objects like the swapchain use vtables which are just arrays of
+                        function pointers. present is at vtable index 8 and resizebuffers is at index 13.</p>
+                    <p>what you do is a shadow vtable hook. you copy the entire vtable into a new array, save the
+                        original present and resizebuffers function pointers, replace those entries in your copy with
+                        your own hook functions, then point the swapchain to your copy. the original vtable is never
+                        touched which makes it harder to detect than patching actual code bytes.</p>
+                    <p>your present hook runs every frame. first time it runs it initializes imgui and sets up fonts and
+                        the render target. every frame after that it starts a new imgui frame, draws your ui if its
+                        toggled on, renders everything, then calls the original present to actually show the frame. you
+                        draw after roblox but before present so your ui appears on top.</p>
+                    <p>you also hook the windows message procedure so you can intercept keyboard and mouse input. a
+                        toggle key like insert shows and hides your ui. when the ui is visible, input goes to imgui and
+                        gets blocked from reaching roblox so you can click buttons without moving your camera.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-teleport">
+                    <h3>teleport handling</h3>
+                    <p>when you teleport in roblox the entire datamodel gets destroyed. all your pointers become invalid
+                        because the memory they point to is freed. a background thread constantly checks the datamodel
+                        pointer every 10ms by re-reading the full pointer chain. if the pointer changed, a teleport
+                        happened. if the new datamodels placeid is 0 youre on a loading screen so you just clean up. if
+                        its greater than 0 youre in a new game, so you wait for it to finish loading then run the full
+                        initialization again, find new scriptcontext, get new globalstate, create new executor thread,
+                        set identity, register your custom functions. everything from scratch.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-custom-funcs">
+                    <h3>custom functions</h3>
+                    <p>once your executor is set up you can register c functions as lua globals. the most common one is
+                        loadstring which roblox removed from the client. your version compiles the script string, loads
+                        the bytecode, sets full capabilities on it, and returns the function back to lua. now any script
+                        you execute can use loadstring.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-updates">
+                    <h3>what breaks on updates</h3>
+                    <p>every roblox update can change offsets because class layouts shift, function addresses because
+                        code moves around, vmvalue encryption modes because they reshuffle which mode each field uses,
+                        opcode shuffling because the multiplier and lookup table change, and global pointer addresses.
+                        the way you find everything again is through string references that roblox has in their code
+                        like "script start" and "taskscheduler::job: " and "current identity is %d". those strings dont
+                        change often so they act as anchors to find the surrounding code and extract new values. thats
+                        why documenting how you found each offset matters more than the offset value itself.</p>
+                </div>
+
+                <div class="tab-panel" id="panel-dependencies">
+                    <h3>dependencies</h3>
+                    <p>you need luau source code for the compiler and vm headers which you modify to add vmvalue
+                        encryption. you need imgui for the ui overlay with the d3d11 and win32 backends. and the
+                        standard windows sdk for directx headers. you compile everything as a release x64 dll.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
